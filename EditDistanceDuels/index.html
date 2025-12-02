@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Distance Duels</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Edit Distance Duels</h1>
+            <p>Visualize the Levenshtein Distance Algorithm & Test Your Skills</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="word-a">Start Word (A)</label>
+                    <input type="text" id="word-a" placeholder="e.g., KITTEN" value="KITTEN" maxlength="10">
+                </div>
+                <div class="input-group">
+                    <label for="word-b">Target Word (B)</label>
+                    <input type="text" id="word-b" placeholder="e.g., SITTING" value="SITTING" maxlength="10">
+                </div>
+                <button id="compute-btn" class="primary-btn">Compute Edit Distance</button>
+            </section>
+
+            <div class="game-layout">
+                <section class="visualization-section">
+                    <div class="section-header">
+                        <h2>DP Table Visualization</h2>
+                        <div class="legend">
+                            <span class="legend-item match">Match</span>
+                            <span class="legend-item sub">Substitution</span>
+                            <span class="legend-item ins">Insertion</span>
+                            <span class="legend-item del">Deletion</span>
+                        </div>
+                    </div>
+                    <div id="dp-table-container" class="dp-table-container">
+                        <!-- Table will be injected here -->
+                        <div class="placeholder-text">Enter words and click Compute to see the magic!</div>
+                    </div>
+                    <div class="stats">
+                        <p>Minimum Edit Distance: <span id="min-distance">-</span></p>
+                    </div>
+                </section>
+
+                <section class="play-mode-section">
+                    <div class="section-header">
+                        <h2>Play Mode</h2>
+                        <button id="start-play-btn" class="secondary-btn">Start Challenge</button>
+                    </div>
+                    <div id="play-area" class="play-area hidden">
+                        <div class="current-word-display">
+                            Current Word: <span id="current-word">KITTEN</span>
+                        </div>
+                        <div class="target-word-display">
+                            Target: <span id="target-word-display">SITTING</span>
+                        </div>
+                        <div class="controls">
+                            <div class="control-group">
+                                <input type="text" id="play-input" placeholder="Type next word..." maxlength="12">
+                                <button id="apply-step-btn">Apply Step</button>
+                            </div>
+                            <div class="actions">
+                                <button id="hint-btn" class="icon-btn" title="Get a Hint">💡 Hint</button>
+                                <button id="reset-play-btn" class="icon-btn" title="Reset">🔄 Reset</button>
+                            </div>
+                        </div>
+                        <div id="game-message" class="game-message"></div>
+                        <div class="move-history">
+                            <h3>History</h3>
+                            <ul id="history-list"></ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with ❤️ by Antigravity</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
